@@ -1,0 +1,34 @@
+# Runs the whole suite on every push, on pull requests and by hand; the volume test (1 million payments) too.
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python gen/generate.py --day 2026-12-07
+      - name: Tests
+        run: python -m pytest -q -rfxX --junitxml=results/ci/junit.xml
+      - name: Volume test (1 million payments)
+        run: python -m pytest -q -m volume --junitxml=results/ci/junit-volume.xml
+      - name: Save results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: results/ci/
+          retention-days: 30

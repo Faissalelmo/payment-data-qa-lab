@@ -18,3 +18,9 @@
 - A failing test is read before it is called a finding; the contract rule (C…) or gap (G…) is named.
 - Known failures are strict expected failures with a finding number, like in the other two labs.
 - The data is regenerated from the seed; nothing real is used.
+
+## Progress
+- **Phase 1 done on 2026-12-08:** data generator with answer key (tested itself), pipeline written from the file spec.
+- **Phase 2:** data contract (C1–C20) and 8 spec gaps (G1–G8).
+- **Phases 3 to 6:** 89 tests on quality, money, fraud, file changes and volume. Findings P1–P8, see [findings.md](findings.md).
+- **Phase 7:** report, README, GitHub workflow (the whole suite including volume; it needs no external service).
