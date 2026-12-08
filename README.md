@@ -1,0 +1,28 @@
+# Payment data QA lab
+
+Testing a nightly **payment data pipeline**: does it reject bad rows for the right reason, keep the money right to the cent, match the bank's settlement file, and flag fraud where its rules say?
+
+- **The data is fictional**, generated with a fixed seed by `gen/generate.py`. One day has about 20,000 card payments in 8 currencies, refunds, the bank's settlement file, and FX rates. No real cards, people or companies.
+- **Faults and fraud are planted on purpose** in the input files and listed in an answer key: duplicates, an unknown currency, too many decimals, refunds that don't add up, bank differences, and three fraud patterns. There are also **look-alikes** that come close to each fraud rule's limit without being fraud.
+- **The pipeline** (`pipeline/run.py`, SQL in DuckDB) was written from the file spec ([docs/file_formats.md](docs/file_formats.md)) before any test. No bug was planted in it: every pipeline bug the tests find is real.
+
+**Status: phase 1 of 7 done** (generator, answer key, pipeline).
+
+| Phase | What |
+|---|---|
+| 1 | Data generator, answer key, pipeline |
+| 2 | Test plan and data contract |
+| 3 | Data quality: types, missing values, duplicates, currencies, decimals, time zones |
+| 4 | Money: reconciliation, rounding, refunds, reruns without double counting |
+| 5 | Fraud rules: frauds caught, false alarms, behaviour at the limits |
+| 6 | Volume (1 million payments), late data, file format change |
+| 7 | Report, findings, GitHub |
+
+```powershell
+py -3 -m venv .venv; .venv\Scripts\activate; pip install -r requirements.txt
+python gen/generate.py --day 2026-12-07     # data/raw/2026-12-07/ (not committed: regenerate it, same seed = same files)
+python pipeline/run.py --day 2026-12-07     # warehouse.duckdb
+pytest -q
+```
+
+Built with an AI coding assistant.
