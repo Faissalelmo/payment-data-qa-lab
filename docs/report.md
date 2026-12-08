@@ -29,7 +29,7 @@ Built and tested with an AI coding assistant; every failing test was read by han
 
 ## How the expected results were made independent of the code
 1. **A contract** written from the file spec before the tests. The spec's gaps were decided there, not in the code.
-2. **An answer key** from the data generator, itself tested: faults never overlap, duplicates are really identical, and the same seed gives the same bytes. Testing it found 2 bugs in the generator before any pipeline test ran: two faults could land on one row, and the bank file left out the duplicated payments.
+2. **An answer key** from the data generator, itself tested: faults never overlap, duplicates are really identical, and the same seed gives the same bytes. Reviewing the generator found 2 bugs in it before any test ran: two faults could land on one row, and the bank file left out the duplicated payments. The tests in `test_answer_key.py` now guard against both.
 3. **A second calculation in Python** (a test oracle) for money and fraud rules, compared row by row with the SQL.
 4. **Small handmade files** for cases the generated day does not contain.
 
